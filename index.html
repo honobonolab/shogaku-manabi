@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小学まなびラボ｜小学生・中学生向け無料学習ツール</title>
+<meta name="description" content="小学まなびラボは、小学生・中学生向けの無料学習ツールサイトです。都道府県・県庁所在地クイズ＆一覧が使えます。登録不要・無料。">
+<style>
+  :root{
+    --bg:#f4f8fb; --card:#ffffff; --ink:#22303c; --muted:#5b6b78;
+    --accent:#1f7ae0; --accent-soft:#e3f0fd; --soon:#eef1f4; --border:#d5e1ea;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;}
+  header{background:var(--accent);color:#fff;padding:28px 16px;text-align:center;}
+  header h1{margin:0;font-size:1.7rem;letter-spacing:.02em;}
+  header p{margin:8px 0 0;font-size:.95rem;opacity:.92;}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 40px;}
+  section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;}
+  h2{margin:0 0 12px;font-size:1.15rem;border-left:5px solid var(--accent);padding-left:10px;}
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:560px){.tools{grid-template-columns:1fr;}}
+  .tool{border:2px solid var(--border);border-radius:12px;padding:18px;display:block;text-decoration:none;color:var(--ink);background:#fff;}
+  a.tool:hover{border-color:var(--accent);}
+  .tool .icon{font-size:2rem;line-height:1;}
+  .tool h3{margin:10px 0 6px;font-size:1.1rem;}
+  .tool p{margin:0;font-size:.92rem;color:var(--muted);}
+  .tool .go{display:inline-block;margin-top:12px;background:var(--accent);color:#fff;font-weight:bold;padding:8px 20px;border-radius:999px;font-size:.95rem;}
+  .tool.soon{background:var(--soon);}
+  .tool.soon h3{color:var(--muted);}
+  .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:bold;font-size:.8rem;border-radius:999px;padding:2px 12px;margin-bottom:8px;}
+  .badge.gray{background:#dde4ea;color:var(--muted);}
+  .for-parents p{margin:0 0 10px;font-size:.95rem;}
+  .for-parents p:last-child{margin-bottom:0;}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 32px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>小学まなびラボ</h1>
+  <p>小学生・中学生のための、無料で使える学習ツールサイトです。</p>
+</header>
+<main>
+  <section>
+    <h2>学習ツール</h2>
+    <div class="tools">
+      <a class="tool" href="prefecture/index.html">
+        <span class="badge">公開中</span>
+        <div class="icon">🗾</div>
+        <h3>都道府県・県庁所在地クイズ＆一覧</h3>
+        <p>47都道府県と県庁所在地のクイズ（ランダム10問）にチャレンジできます。一覧表は印刷もできます。</p>
+        <span class="go">はじめる →</span>
+      </a>
+      <div class="tool soon">
+        <span class="badge gray">準備中</span>
+        <div class="icon">✏️</div>
+        <h3>計算ドリル</h3>
+        <p>たし算・ひき算などの計算練習ツールです。ただいま準備中です。</p>
+      </div>
+      <div class="tool soon">
+        <span class="badge gray">準備中</span>
+        <div class="icon">💡</div>
+        <h3>クイズ・なぞなぞ</h3>
+        <p>知識クイズやなぞなぞで楽しく学べるコーナーです。ただいま準備中です。</p>
+      </div>
+    </div>
+  </section>
+  <section class="for-parents">
+    <h2>保護者の方へ</h2>
+    <p>小学まなびラボの学習ツールは、すべて<strong>無料・登録不要</strong>でご利用いただけます。会員登録や個人情報の入力は必要ありません。</p>
+    <p>都道府県・県庁所在地の一覧表は、そのまま<strong>印刷して</strong>ご家庭での学習にお使いいただけます。</p>
+    <p>コンテンツは順次追加していく予定です。「計算ドリル」「クイズ・なぞなぞ」は準備中ですので、公開までしばらくお待ちください。</p>
+  </section>
+</main>
+<footer>
+  <p>小学まなびラボ（shogaku-manabi.com）</p>
+</footer>
+</body>
+</html>

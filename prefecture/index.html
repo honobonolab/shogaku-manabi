@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>都道府県・県庁所在地クイズ＆一覧｜小学生向け学習ツール（プロトタイプ）</title>
+<style>
+  :root{
+    --bg:#f4f8fb; --card:#ffffff; --ink:#22303c; --muted:#5b6b78;
+    --accent:#1f7ae0; --accent-soft:#e3f0fd; --ok:#1d9e57; --ok-soft:#e2f6ea;
+    --ng:#d64545; --ng-soft:#fdeaea; --border:#d5e1ea;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;}
+  header{background:var(--accent);color:#fff;padding:20px 16px;text-align:center;}
+  header h1{margin:0;font-size:1.4rem;}
+  header p{margin:6px 0 0;font-size:.9rem;opacity:.92;}
+  main{max-width:860px;margin:0 auto;padding:16px;}
+  section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;}
+  h2{margin:0 0 12px;font-size:1.15rem;border-left:5px solid var(--accent);padding-left:10px;}
+  .scorebar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-weight:bold;}
+  .scorebar span{background:var(--accent-soft);border-radius:999px;padding:4px 14px;font-size:.9rem;}
+  .question{font-size:1.25rem;font-weight:bold;margin:10px 0 16px;}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media (max-width:560px){.choices{grid-template-columns:1fr;}}
+  .choice{font-size:1.05rem;padding:14px;border:2px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;text-align:left;}
+  .choice:hover{border-color:var(--accent);}
+  .choice.correct{background:var(--ok-soft);border-color:var(--ok);}
+  .choice.wrong{background:var(--ng-soft);border-color:var(--ng);}
+  .choice:disabled{cursor:default;opacity:.95;}
+  .feedback{min-height:1.8em;font-weight:bold;margin:14px 0 4px;}
+  .feedback.ok{color:var(--ok);} .feedback.ng{color:var(--ng);}
+  .btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 26px;font-size:1rem;cursor:pointer;}
+  .btn.secondary{background:#fff;color:var(--accent);border:2px solid var(--accent);}
+  .result{font-size:1.15rem;font-weight:bold;text-align:center;padding:10px 0;}
+  .hidden{display:none;}
+  table{width:100%;border-collapse:collapse;font-size:.98rem;}
+  th,td{border:1px solid var(--border);padding:7px 10px;text-align:left;}
+  th{background:var(--accent-soft);}
+  td.num{color:var(--muted);width:2.6em;text-align:right;}
+  .region{font-weight:bold;background:#f7fafc;}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 28px;color:var(--muted);font-size:.82rem;}
+  @media print{
+    header{background:#fff;color:#000;border-bottom:2px solid #000;}
+    body{background:#fff;}
+    .no-print{display:none !important;}
+    section{border:none;border-radius:0;padding:0;margin:0;}
+    #list-section{page-break-inside:auto;}
+    table{font-size:11pt;}
+    th{background:#eee !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    th,td{border:1px solid #666;padding:5px 8px;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>都道府県・県庁所在地クイズ</h1>
+  <p>47都道府県の県庁所在地をおぼえよう（小学4年社会）</p>
+</header>
+<main>
+  <section id="quiz-section" class="no-print">
+    <h2>4択クイズ（全10問）</h2>
+    <div class="scorebar">
+      <span id="progress">第 1 問 / 10問</span>
+      <span id="score">スコア：0 点</span>
+    </div>
+    <p class="question" id="question"></p>
+    <div class="choices" id="choices"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <button class="btn hidden" id="next-btn">つぎの問題へ</button>
+    <div class="result hidden" id="result"></div>
+    <button class="btn hidden" id="retry-btn">もう一度チャレンジ</button>
+  </section>
+
+  <section id="list-section">
+    <h2>都道府県・県庁所在地 一覧表</h2>
+    <p class="no-print">この一覧は印刷して使えます。<button class="btn secondary" onclick="window.print()">印刷する</button></p>
+    <table>
+      <thead><tr><th></th><th>都道府県</th><th>県庁所在地</th><th>地方</th></tr></thead>
+      <tbody id="list-body"></tbody>
+    </table>
+  </section>
+</main>
+<footer>
+  <p>データ出典：都道府県名・県庁所在地は公的な事実情報に基づきます。地図データは使用していません。</p>
+  <p>※ 東京都の都庁所在地は新宿区です。</p>
+</footer>
+
+<script>
+const DATA = [
+  {pref:"北海道", capital:"札幌市", region:"北海道"},
+  {pref:"青森県", capital:"青森市", region:"東北"},
+  {pref:"岩手県", capital:"盛岡市", region:"東北"},
+  {pref:"宮城県", capital:"仙台市", region:"東北"},
+  {pref:"秋田県", capital:"秋田市", region:"東北"},
+  {pref:"山形県", capital:"山形市", region:"東北"},
+  {pref:"福島県", capital:"福島市", region:"東北"},
+  {pref:"茨城県", capital:"水戸市", region:"関東"},
+  {pref:"栃木県", capital:"宇都宮市", region:"関東"},
+  {pref:"群馬県", capital:"前橋市", region:"関東"},
+  {pref:"埼玉県", capital:"さいたま市", region:"関東"},
+  {pref:"千葉県", capital:"千葉市", region:"関東"},
+  {pref:"東京都", capital:"新宿区", region:"関東"},
+  {pref:"神奈川県", capital:"横浜市", region:"関東"},
+  {pref:"新潟県", capital:"新潟市", region:"中部"},
+  {pref:"富山県", capital:"富山市", region:"中部"},
+  {pref:"石川県", capital:"金沢市", region:"中部"},
+  {pref:"福井県", capital:"福井市", region:"中部"},
+  {pref:"山梨県", capital:"甲府市", region:"中部"},
+  {pref:"長野県", capital:"長野市", region:"中部"},
+  {pref:"岐阜県", capital:"岐阜市", region:"中部"},
+  {pref:"静岡県", capital:"静岡市", region:"中部"},
+  {pref:"愛知県", capital:"名古屋市", region:"中部"},
+  {pref:"三重県", capital:"津市", region:"近畿"},
+  {pref:"滋賀県", capital:"大津市", region:"近畿"},
+  {pref:"京都府", capital:"京都市", region:"近畿"},
+  {pref:"大阪府", capital:"大阪市", region:"近畿"},
+  {pref:"兵庫県", capital:"神戸市", region:"近畿"},
+  {pref:"奈良県", capital:"奈良市", region:"近畿"},
+  {pref:"和歌山県", capital:"和歌山市", region:"近畿"},
+  {pref:"鳥取県", capital:"鳥取市", region:"中国"},
+  {pref:"島根県", capital:"松江市", region:"中国"},
+  {pref:"岡山県", capital:"岡山市", region:"中国"},
+  {pref:"広島県", capital:"広島市", region:"中国"},
+  {pref:"山口県", capital:"山口市", region:"中国"},
+  {pref:"徳島県", capital:"徳島市", region:"四国"},
+  {pref:"香川県", capital:"高松市", region:"四国"},
+  {pref:"愛媛県", capital:"松山市", region:"四国"},
+  {pref:"高知県", capital:"高知市", region:"四国"},
+  {pref:"福岡県", capital:"福岡市", region:"九州・沖縄"},
+  {pref:"佐賀県", capital:"佐賀市", region:"九州・沖縄"},
+  {pref:"長崎県", capital:"長崎市", region:"九州・沖縄"},
+  {pref:"熊本県", capital:"熊本市", region:"九州・沖縄"},
+  {pref:"大分県", capital:"大分市", region:"九州・沖縄"},
+  {pref:"宮崎県", capital:"宮崎市", region:"九州・沖縄"},
+  {pref:"鹿児島県", capital:"鹿児島市", region:"九州・沖縄"},
+  {pref:"沖縄県", capital:"那覇市", region:"九州・沖縄"}
+];
+
+const TOTAL = 10;
+let order = [], idx = 0, score = 0, answered = false;
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function startQuiz(){
+  order = shuffle([...DATA]).slice(0, TOTAL);
+  idx = 0; score = 0;
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('retry-btn').classList.add('hidden');
+  showQuestion();
+}
+
+function showQuestion(){
+  answered = false;
+  const item = order[idx];
+  document.getElementById('progress').textContent = `第 ${idx+1} 問 / ${TOTAL}問`;
+  document.getElementById('score').textContent = `スコア：${score} 点`;
+  document.getElementById('question').textContent = `${item.pref} の県庁所在地はどこ？`;
+  const fb = document.getElementById('feedback');
+  fb.textContent = ''; fb.className = 'feedback';
+  document.getElementById('next-btn').classList.add('hidden');
+  const distractors = shuffle(DATA.filter(d => d.capital !== item.capital)).slice(0,3).map(d => d.capital);
+  const choices = shuffle([item.capital, ...distractors]);
+  const box = document.getElementById('choices');
+  box.innerHTML = '';
+  choices.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'choice'; b.textContent = c;
+    b.onclick = () => answer(b, c, item);
+    box.appendChild(b);
+  });
+}
+
+function answer(btn, chosen, item){
+  if(answered) return;
+  answered = true;
+  const fb = document.getElementById('feedback');
+  document.querySelectorAll('.choice').forEach(b => {
+    b.disabled = true;
+    if(b.textContent === item.capital) b.classList.add('correct');
+  });
+  if(chosen === item.capital){
+    score += 10;
+    fb.textContent = '⭕ せいかい！';
+    fb.classList.add('ok');
+  }else{
+    btn.classList.add('wrong');
+    fb.textContent = `❌ ざんねん… 正解は「${item.capital}」です`;
+    fb.classList.add('ng');
+  }
+  document.getElementById('score').textContent = `スコア：${score} 点`;
+  const next = document.getElementById('next-btn');
+  next.textContent = (idx === TOTAL-1) ? '結果を見る' : 'つぎの問題へ';
+  next.classList.remove('hidden');
+}
+
+document.getElementById('next-btn').onclick = () => {
+  idx++;
+  if(idx < TOTAL){ showQuestion(); }
+  else{
+    document.getElementById('question').textContent = '';
+    document.getElementById('choices').innerHTML = '';
+    document.getElementById('feedback').textContent = '';
+    document.getElementById('next-btn').classList.add('hidden');
+    const r = document.getElementById('result');
+    r.textContent = `けっか：${TOTAL}問中 ${score/10}問 正解（${score}点）`;
+    r.classList.remove('hidden');
+    document.getElementById('retry-btn').classList.remove('hidden');
+  }
+};
+document.getElementById('retry-btn').onclick = startQuiz;
+
+const tbody = document.getElementById('list-body');
+DATA.forEach((d, i) => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td class="num">${i+1}</td><td>${d.pref}</td><td>${d.capital}</td><td>${d.region}</td>`;
+  tbody.appendChild(tr);
+});
+
+startQuiz();
+</script>
+</body>
+</html>
