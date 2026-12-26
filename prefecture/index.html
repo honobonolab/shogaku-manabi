@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="47都道府県と県庁所在地を覚える無料クイズと一覧表です。小学生の社会科の学習に。登録不要・無料。">
-<title>都道府県・県庁所在地クイズ＆一覧｜小学まなびラボ</title>
+<meta name="description" content="47都道府県を地方別に掲載。都道府県名か県庁所在地を隠して印刷できます。小学4年社会の復習にランダムな10問の4択クイズ付き。">
+<title>47都道府県と県庁所在地の一覧表・穴埋めプリント・無料クイズ｜小学まなびラボ</title>
 <meta name="theme-color" content="#1f7ae0">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="小学まなびラボ">
-<meta property="og:title" content="都道府県・県庁所在地クイズ＆一覧｜小学まなびラボ">
-<meta property="og:description" content="47都道府県と県庁所在地を覚える無料クイズと一覧表です。小学生の社会科の学習に。登録不要・無料。">
+<meta property="og:title" content="47都道府県と県庁所在地の一覧表・穴埋めプリント・無料クイズ｜小学まなびラボ">
+<meta property="og:description" content="47都道府県を地方別に掲載。都道府県名か県庁所在地を隠して印刷できます。小学4年社会の復習にランダムな10問の4択クイズ付き。">
 <meta property="og:url" content="https://shogaku-manabi.com/prefecture/">
 <meta property="og:image" content="https://shogaku-manabi.com/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -62,14 +62,21 @@
     th{background:#eee !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
     th,td{border:1px solid #666;padding:5px 8px;}
   }
+  #sheet-mode{max-width:100%;font:inherit;padding:9px;background:white;color:inherit;border:1px solid #6286a3;border-radius:8px;margin:4px 0 10px}
+  #list-section[data-hide=capital] td:nth-child(3) span,#list-section[data-hide=pref] td:nth-child(2) span{visibility:hidden}
+  #list-section td{height:2.4em}
+  @media screen and (max-width:460px){section{padding:12px}th,td{padding:6px 3px;font-size:.84rem}td.num{width:1.7em}#list-section td:nth-child(2),#list-section td:nth-child(3){min-width:5em}}
+  @media print{header,footer{display:none}#list-section td{height:2.6em}tr{break-inside:avoid}thead{display:table-header-group}}
 </style>
+<link rel="canonical" href="https://shogaku-manabi.com/prefecture/">
 </head>
 <body>
 <header>
-  <h1>都道府県・県庁所在地クイズ</h1>
+  <h1>都道府県・県庁所在地クイズと一覧表</h1>
   <p>47都道府県の県庁所在地をおぼえよう（小学4年社会）</p>
 </header>
 <main>
+  <p class="no-print"><a href="#list-section">一覧表・穴埋めプリントへ</a>　<a href="#quiz-section">10問に挑戦</a></p>
   <section id="quiz-section" class="no-print">
     <h2>4択クイズ（全10問）</h2>
     <div class="scorebar">
@@ -86,7 +93,15 @@
 
   <section id="list-section">
     <h2>都道府県・県庁所在地 一覧表</h2>
-    <p class="no-print">この一覧は印刷して使えます。<button class="btn secondary" onclick="window.print()">印刷する</button></p>
+    <div class="no-print" id="worksheet" hidden>
+      <label>表とプリントの種類
+        <select id="sheet-mode"><option value="all">答え入りの一覧表</option><option value="capital">県庁所在地を隠す</option><option value="pref">都道府県を隠す</option></select>
+      </label>
+      <button type="button" class="btn secondary" onclick="window.print()">この表を印刷</button>
+      <p>市の名前から都道府県を当てるには「都道府県を隠す」を選びます。答え合わせは「答え入りの一覧表」に戻してください。</p>
+    </div>
+    <noscript>一覧表はブラウザの印刷機能で印刷できます。</noscript>
+    <p id="print-task" aria-live="polite"></p>
     <table>
       <thead><tr><th></th><th>都道府県</th><th>県庁所在地</th><th>地方</th></tr></thead>
       <tbody id="list-body">
@@ -140,6 +155,13 @@
       </tbody>
     </table>
   </section>
+  <section class="no-print">
+    <h2>まちがえやすい県庁所在地を覚えよう</h2>
+    <p>宮城県は仙台市、宮崎県は宮崎市です。「宮」で始まる2県を地図で探し、東北と九州に分けて覚えてみましょう。</p>
+    <p>埼玉県の県庁所在地はひらがなで「さいたま市」です。書き取りのときに注意しましょう。</p>
+    <a href="#quiz-section">クイズへ戻る</a>　<a href="/">学習ツール一覧へ</a>
+  </section>
+  <aside class="no-print">保護者の方へ　<a href="/#materials">家庭学習の教材・サービスのご案内（広告）</a></aside>
 </main>
 <footer>
   <p>データ出典：都道府県名・県庁所在地は公的な事実情報に基づきます。地図データは使用していません。</p>
@@ -153,6 +175,20 @@ const DATA = [...document.querySelectorAll('#list-body tr')].map(tr => {
   return {pref: cells[1].textContent.trim(), capital: cells[2].textContent.trim(), region: cells[3].textContent.trim()};
 });
 
+const sheet = document.getElementById('list-section');
+const mode = document.getElementById('sheet-mode');
+document.querySelectorAll('#list-body td:nth-child(2),#list-body td:nth-child(3)').forEach(cell=>{
+  const value = document.createElement('span');
+  value.textContent=cell.textContent;
+  cell.textContent='';cell.appendChild(value);
+});
+function showSheet(){
+  sheet.dataset.hide = mode.value;
+  document.getElementById('print-task').textContent = {capital:'県庁所在地を書きましょう。',pref:'都道府県名を書きましょう。',all:''}[mode.value];
+}
+mode.addEventListener('change',showSheet);
+document.getElementById('worksheet').hidden=false;
+showSheet();
 const TOTAL = 10;
 let order = [], idx = 0, score = 0, answered = false;
 
