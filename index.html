@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 作り直し：元のキャンペーン差分が失われたため 2026-12-26 に再作成（URL直書き版） -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -46,6 +47,10 @@
   .for-parents p:last-child{margin-bottom:0;}
   footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 32px;}
   .for-parents img[width="320"]{max-width:100%;height:auto} #materials{scroll-margin-top:20px}
+  #zkai-campaign{margin:0 0 16px;padding:14px 16px;background:var(--bg);border:1px solid var(--border);border-radius:12px;}
+  #zkai-campaign h3{margin:0;font-size:1rem;}
+  #zkai-campaign ul{margin:8px 0;padding-left:1.4em;}
+  #zkai-campaign a{color:#155da6;font-weight:bold;}
 </style>
 <link rel="canonical" href="https://shogaku-manabi.com/">
 </head>
@@ -95,6 +100,30 @@
     <p><strong>Ｚ会</strong>：小学生向けのコースがある通信教育サービスです。コースの内容や料金、資料請求の条件は公式ページでご確認ください。【PR：Ｚ会】<br>
     <a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+3PYMZ6+E0Q+CUBIQ" rel="nofollow">Ｚ会の通信教育 小学生コース</a>
     <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIPPY+3PYMZ6+E0Q+CUBIQ" alt=""></p>
+    <div id="zkai-campaign">
+      <h3>新学年キャンペーン【PR：Ｚ会】</h3>
+      <ul>
+        <li id="zkai-work"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+3PYMZ6+E0Q+CUBIQ" rel="nofollow">ワーク＋クリアファイル</a>（新小1〜6対象）<br>2027年2月7日まで</li>
+        <li id="zkai-magazine"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+3PYMZ6+E0Q+CUBIQ" rel="nofollow">中学受験情報誌</a>（新小3・4の希望者対象）<br>2027年3月31日まで</li>
+      </ul>
+      <p>学年や希望に応じて特典が用意されています。受け取り条件の詳細は、各特典のリンクからＺ会公式ページでご確認ください。</p>
+    </div>
+    <script>
+      // 締切翌日の0時は閲覧端末のローカル時刻で判定する（月は0始まり）。
+      function zkaiVisibility(now) {
+        return {
+          work: now < new Date(2027, 1, 8),
+          magazine: now < new Date(2027, 3, 1)
+        };
+      }
+
+      (() => {
+        const show = zkaiVisibility(new Date());
+        if (!show.work) document.getElementById('zkai-work').hidden = true;
+        if (!show.magazine) document.getElementById('zkai-magazine').hidden = true;
+        if (!show.work && !show.magazine) document.getElementById('zkai-campaign').hidden = true;
+      })();
+    </script>
     <p><strong>デキタス</strong>：小学生・中学生を対象にしたオンライン通信教育です。無料体験があります。<br>
     <a href="https://px.a8.net/svt/ejp?a8mat=4BIML7+6RIB76+2MJW+HZ2R6" rel="nofollow">通信教育ならデキタス</a>
     <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIML7+6RIB76+2MJW+HZ2R6" alt=""></p>
