@@ -100,28 +100,39 @@
     <p><strong>Ｚ会</strong>：小学生向けのコースがある通信教育サービスです。コースの内容や料金、資料請求の条件は公式ページでご確認ください。【PR：Ｚ会】<br>
     <a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+3PYMZ6+E0Q+CUBIQ" rel="nofollow">Ｚ会の通信教育 小学生コース</a>
     <img border="0" width="1" height="1" src="https://www19.a8.net/0.gif?a8mat=4BIPPY+3PYMZ6+E0Q+CUBIQ" alt=""></p>
-    <div id="zkai-campaign">
-      <h3>新学年キャンペーン【PR：Ｚ会】</h3>
+    <div id="zkai-campaign" hidden>
+      <h3>小学生の資料請求特典【PR：Ｚ会】</h3>
+      <p>学年は2027年4月時点です。希望する特典に合わせて、資料請求画面で次の項目をご確認ください。</p>
       <ul>
-        <li id="zkai-work"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+3PYMZ6+E0Q+CUBIQ" rel="nofollow">ワーク＋クリアファイル</a>（新小1〜6対象）<br>2027年2月7日まで</li>
-        <li id="zkai-magazine"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+3PYMZ6+E0Q+CUBIQ" rel="nofollow">中学受験情報誌</a>（新小3・4の希望者対象）<br>2027年3月31日まで</li>
+        <li id="zkai-work"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+3PYMZ6+E0Q+CUBIQ" rel="nofollow">ワーク＋クリアファイル</a>（新小1〜6対象）<br>2027年2月7日まで<br>対象は小学生テキストコース・小学生タブレットコースの資料です。新小5・6の方は「小学生テキストコース・小学生タブレットコース」の資料をご指定ください。</li>
+        <li id="zkai-magazine"><a href="https://px.a8.net/svt/ejp?a8mat=4BIPPY+3PYMZ6+E0Q+CUBIQ" rel="nofollow">中学受験情報誌</a>（新小3・4の希望者対象）<br>2027年3月31日まで<br>『中学受験が気になったら読む本』を希望する場合は、「お届けする資料について」で「新小3(中学受験情報誌付)」または「新小4(中学受験情報誌付)」を選んでください。</li>
       </ul>
-      <p>学年や希望に応じて特典が用意されています。受け取り条件の詳細は、各特典のリンクからＺ会公式ページでご確認ください。</p>
+      <p>特典の最新の条件は、保護者の方がＺ会公式ページでご確認ください。</p>
     </div>
     <script>
-      // 締切翌日の0時は閲覧端末のローカル時刻で判定する（月は0始まり）。
-      function zkaiVisibility(now) {
-        return {
-          work: now < new Date(2027, 1, 8),
-          magazine: now < new Date(2027, 3, 1)
-        };
-      }
-
       (() => {
-        const show = zkaiVisibility(new Date());
-        if (!show.work) document.getElementById('zkai-work').hidden = true;
-        if (!show.magazine) document.getElementById('zkai-magazine').hidden = true;
-        if (!show.work && !show.magazine) document.getElementById('zkai-campaign').hidden = true;
+        const campaign = document.getElementById('zkai-campaign');
+        const work = document.getElementById('zkai-work');
+        const magazine = document.getElementById('zkai-magazine');
+        const workEnd = Date.parse('2027-02-08T00:00:00+09:00');
+        const magazineEnd = Date.parse('2027-04-01T00:00:00+09:00');
+        let timer;
+        function refresh() {
+          if (timer) clearTimeout(timer);
+          const now = Date.now();
+          work.hidden = !(now < workEnd);
+          magazine.hidden = !(now < magazineEnd);
+          campaign.hidden = work.hidden && magazine.hidden;
+          if (!campaign.hidden) {
+            const end = work.hidden ? magazineEnd : workEnd;
+            timer = setTimeout(refresh, Math.min(60000, end - now));
+          }
+        }
+        refresh();
+        document.addEventListener('visibilitychange', refresh);
+        for (const event of ['pageshow', 'focus', 'beforeprint']) {
+          window.addEventListener(event, refresh);
+        }
       })();
     </script>
     <p><strong>デキタス</strong>：小学生・中学生を対象にしたオンライン通信教育です。無料体験があります。<br>
